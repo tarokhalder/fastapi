@@ -1,0 +1,14 @@
+from fastapi import FastAPI, Header
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class CommonHeaders(BaseModel):
+    host: str | None = None
+    save_data: bool | None = None
+    accept_language: str | None = None
+    user_agent: str | None = None
+
+@app.get("/headers/")
+def get_headers(headers: CommonHeaders = Header()):
+    return headers
